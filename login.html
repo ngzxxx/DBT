@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>เข้าสู่ระบบ - DBT EQ-Borrow</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="custom.css">       
+</head>
+<body>
+    
+    
+    <main>
+        <section class="hero-section">
+            <div class="login-container">
+                <div class="login-card-box p-4 p-sm-5 text-center">
+                    
+                    <div class="system-title mb-2" style="font-size: 2.4rem;">DBT EQ-<span>Borrow</span></div>
+                    <p class="text-white-50 small mb-4">กรุณาระบุข้อมูลเพื่อเข้าสู่ระบบยืมอุปกรณ์คลัง</p>
+
+                    <form id="loginForm">
+                        <div class="form-group text-left mb-3">
+                            <label class="text-white-50 small font-weight-medium mb-2">ชื่อผู้ใช้งาน - ห้อง </label>
+                            <input type="text" id="userInput" class="form-control login-input" placeholder="ตัวอย่าง: นาย สมชาย ใจดี   1ทด1" required>
+                        </div>
+
+                        <div class="form-group text-left mb-4">
+                            <label class="text-white-50 small font-weight-medium mb-2">ID LINE (สำหรับติดต่อรับของ)</label>
+                            <input type="tel" id="phoneInput" class="form-control login-input" placeholder="ตัวอย่าง: 0812345678" required>
+                        </div>
+
+                        <button type="button" onclick="handleLoginSubmit()" class="btn btn-kool-submit">
+                            <i class="fas fa-sign-in-alt mr-2"></i> เข้าสู่ระบบใช้งาน
+                        </button>
+                    </form>
+
+                    
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz3sjZAj5t8WazlVdsJZZkdLZrj0KxXmmCaxpNIAKdgRNvhdl_u9iv3yI-2Bi-rC-j1Qg/exec";
+
+        function handleLoginSubmit() {
+            let user = document.getElementById('userInput').value.trim();
+            let phone = document.getElementById('phoneInput').value.trim();
+
+            if (!user || !phone) {
+                alert("⚠️ กรุณากรอกชื่อผู้ใช้ และช่องทางติดต่อให้ครบถ้วน");
+                return;
+            }
+
+            let submitBtn = document.querySelector('.btn-kool-submit');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i> กำลังเข้าสู่ระบบ`;
+
+            fetch(WEB_APP_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain" },
+                body: JSON.stringify({
+                    action: "login",
+                    username: user,
+                    phone: phone
+                })
+            })
+            .then(response => response.json())
+            .then(res => {
+                executeRedirect(user);
+            })
+            .catch(err => {
+                console.error("Error logging:", err);
+                executeRedirect(user);
+            });
+        }
+
+        function executeRedirect(user) {
+            if (user.toLowerCase() === 'admin01') {
+                alert(`🔓 ยินดีต้อนรับ Admin!\nเข้าสู่ระบบควบคุมแผงหลังบ้านสำเร็จ`);
+                localStorage.setItem('currentUser', 'Admin (admin01)');
+                localStorage.setItem('userRole', 'admin');
+                window.location.href = "admin.html";
+            } else {
+                alert(`🔓 เข้าสู่ระบบสำเร็จ!\nยินดีต้อนรับคุณ ${user} เข้าสู่ระบบ DBT EQ-Borrow`);
+                localStorage.setItem('currentUser', user);
+                localStorage.setItem('userRole', 'user');
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ค้นหาอุปกรณ์ - DBT EQ-Borrow</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="custom.css">       
+</head>
+<body>
+    <main>
+        <section class="hero-section">
+            <div class="main-web-container">
+                <div class="row no-gutters">
+                    <div class="col-sm-12 col-md-4 sidebar-panel">
+                        <div class="system-title">DBT EQ-<span>Borrow</span></div>
+                            <p class="system-subtitle">ระบบบริหารจัดการการยืมวัสดุ อุปกรณ์ในสาขาวิชา</p>
+                        <nav class="nav-menu-box">
+                            <a href="index.html" class="nav-link-item"><i class="fas fa-home mr-3"></i>หน้าแรก</a>
+                            <a href="search.html" class="nav-link-item active"><i class="fas fa-search mr-3"></i>ค้นหาและยืมอุปกรณ์</a>
+                            <a href="my-items.html" class="nav-link-item"><i class="fas fa-history mr-3"></i>รายการของฉัน</a>
+                            <a href="contact.html" class="nav-link-item"><i class="fas fa-envelope mr-3"></i>แจ้งปัญหา/ติดต่อ</a>
+                        </nav>
+                        <div class="user-profile-zone mt-auto pt-4 border-top border-secondary" id="profileZone"></div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-8 content-panel">
+                        <div class="page-header-title">
+                            <i class="fas fa-search"></i> ค้นหาวัสดุ อุปกรณ์ 
+                        </div>
+
+                        <div class="search-filter-wrapper mb-4">
+                            <div class="input-group search-input-group mb-3 shadow-sm">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text bg-transparent border-0 text-white-50"><i class="fas fa-search"></i></span>
+                                </div>
+                                <input type="text" id="searchInput" class="form-control bg-transparent border-0 text-white" placeholder="พิมพ์ชื่ออุปกรณ์ หรือ รหัสครุภัณฑ์เพื่อค้นหา...">
+                            </div>
+                        </div>
+
+                        <div class="inventory-box">
+                            <div class="custom-table-responsive">
+                                <table class="table custom-table-style" id="equipmentTable">
+                                    <thead>
+                                        <tr>
+                                            <th class="item-thumb-cell">รูป</th>
+                                            <th>รหัส</th>
+                                            <th>ชื่อรายการ</th>
+                                            <th>สถานะ</th>
+                                            <th class="text-center">ทำรายการ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="equipmentTableBody">
+                                        <tr>
+                                            <td colspan="5" class="text-center py-4 text-white-50">
+                                                <i class="fas fa-spinner fa-spin mr-2"></i> กำลังเชื่อมต่อและดึงคลังข้อมูล
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz3sjZAj5t8WazlVdsJZZkdLZrj0KxXmmCaxpNIAKdgRNvhdl_u9iv3yI-2Bi-rC-j1Qg/exec";
+
+        function checkUserAuth() {
+            let user = localStorage.getItem('currentUser');
+            let profileZone = document.getElementById('profileZone');
+            if (user) {
+                profileZone.innerHTML = `
+                    <div class="d-flex align-items-center w-100">
+                        <div class="avatar-circle mr-3"><i class="fas fa-user text-white"></i></div>
+                        <div>
+                            <div class="text-white font-weight-medium" style="font-size:0.95rem;">${user}</div>
+                            <div class="text-success" style="font-size:0.8rem;"><span class="dot-online"></span> กำลังใช้งาน</div>
+                        </div>
+                        <button onclick="handleLogout()" class="btn btn-sm btn-link text-danger ml-auto" style="text-decoration:none; font-size: 1.2rem;"><i class="fas fa-power-off"></i></button>
+                    </div>
+                `;
+            } else {
+                profileZone.innerHTML = `
+                    <div class="w-100 text-center">
+                        <p class="text-white-50 small mb-2">กรุณาเข้าสู่ระบบเพื่อปลดล็อกการยืมสิ่งของ</p>
+                        <a href="login.html" class="btn btn-primary btn-block py-2 font-weight-medium" style="border-radius:12px;"><i class="fas fa-sign-in-alt mr-2"></i>เข้าสู่ระบบใช้งาน</a>
+                    </div>
+                `;
+            }
+        }
+
+        function loadEquipmentData() {
+            fetch(WEB_APP_URL)
+                .then(response => response.json())
+                .then(data => {
+                    let tbody = document.getElementById('equipmentTableBody');
+                    tbody.innerHTML = '';
+
+                    // คืนค่าการตรวจเช็กรูปแบบ JSON ออริจินัล (Fix บั๊กข้อมูลหาย)
+                    let items = [];
+                    if (data && data.items && Array.isArray(data.items)) {
+                        items = data.items;
+                    } else if (Array.isArray(data)) {
+                        items = data;
+                    }
+
+                    if (items.length === 0) {
+                        tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-white-50">❌ ไม่พบข้อมูลอุปกรณ์ในระบบคลังขณะนี้</td></tr>`;
+                        return;
+                    }
+
+                    items.forEach(item => {
+                        let status = item.status ? item.status.toString().trim().toLowerCase() : '';
+                        let badgeClass = 'available';
+                        let badgeText = '🟢 ว่าง';
+                        let actionButton = '';
+
+                        let userLoggedIn = localStorage.getItem('currentUser');
+
+                        if (status === 'pending' || status === 'รออนุมัติ') {
+                            badgeClass = 'pending';
+                            badgeText = '🟡 รออนุมัติ';
+                            actionButton = `<button class="btn btn-sm btn-secondary text-white-50 px-3" disabled style="cursor: not-allowed; border-radius:20px;">รออนุมัติยืม</button>`;
+                        } 
+                        else if (status === 'approved' || status === 'ถูกยืม' || status === 'กำลังถูกยืม' || status === 'ถูกยืมไป' || status === 'ไม่ว่าง') {
+                            badgeClass = 'borrowed';
+                            badgeText = '🔴 ถูกยืมไป';
+                            actionButton = `<button class="btn btn-sm btn-secondary text-white-50 px-3" disabled style="cursor: not-allowed; border-radius:20px;">ไม่ว่าง</button>`;
+                        } 
+                        else {
+                            badgeClass = 'available';
+                            badgeText = '🟢 ว่าง';
+                            if (userLoggedIn) {
+                                // แก้ไขปุ่มกดยืมล่องหน ให้เรียกสไตล์ btn-borrow-custom เด่นชัดสวยงาม
+                                actionButton = `<button class="btn-borrow-custom" onclick="requestBorrow('${item.id}', '${item.name}')"><i class="fas fa-hand-holding"></i> กดเพื่อยืม</button>`;
+                            } else {
+                                actionButton = `<a href="login.html" class="btn btn-sm btn-outline-light px-3" style="border-radius:20px; font-size:0.8rem;">ล็อกอินเพื่อยืม</a>`;
+                            }
+                        }
+
+                        let row = document.createElement('tr');
+                        row.setAttribute('data-type', item.type || 'other');
+                        row.innerHTML = `
+                            <td class="item-thumb-cell">${getItemImageHtml(item)}</td>
+                            <td class="font-weight-bold text-primary">${item.id}</td>
+                            <td class="text-white font-weight-medium">${item.name}</td>
+                            <td><span class="status-badge ${badgeClass}">${badgeText}</span></td>
+                            <td class="text-center">${actionButton}</td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                    filterItems(); 
+                })
+                .catch(err => {
+                    console.error("Error connecting to sheet:", err);
+                    document.getElementById('equipmentTableBody').innerHTML = `<tr><td colspan="5" class="text-center text-danger">เกิดข้อผิดพลาดในการโหลดข้อมูล </td></tr>`;
+                });
+        }
+
+        // รองรับชื่อคีย์รูปภาพได้หลายแบบ เผื่อฝั่ง Apps Script ตั้งชื่อฟิลด์ต่างกัน
+        function getItemImageHtml(item) {
+            let imgUrl = item.image_url || item.imageUrl || item.image || item.img || '';
+            if (imgUrl) {
+                return `<img src="${imgUrl}" class="item-thumb" alt="${item.name || 'อุปกรณ์'}" onerror="this.outerHTML='<div class=\\'item-thumb-placeholder\\'><i class=\\'fas fa-image\\'></i></div>'">`;
+            }
+            return `<div class="item-thumb-placeholder"><i class="fas fa-image"></i></div>`;
+        }
+
+        function requestBorrow(itemId, itemName) {
+            let borrowerName = localStorage.getItem('currentUser') || "นักศึกษาทดสอบระบบ";
+            if(confirm(`คุณต้องการส่งคำขออนุมัติ "ยืม อุปกรณ์ชิ้นนี้" ใช่หรือไม่?\n\n🔹 รหัส: ${itemId}\n🔹 สิ่งของ: ${itemName}`)) {
+                let tbody = document.getElementById('equipmentTableBody');
+                tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-white-50"><i class="fas fa-spinner fa-spin mr-2"></i> กำลังส่งคำขอให้แอดมิน </td></tr>`;
+
+                fetch(WEB_APP_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain" },
+                    body: JSON.stringify({
+                        action: "borrow_request",
+                        itemId: itemId,
+                        itemName: itemName,
+                        borrower: borrowerName
+                    })
+                })
+                .then(response => response.json())
+                .then(res => {
+                    if (res.status === "success") {
+                        alert("🎉 ส่งคำขอยืมสำเร็จแล้ว!\nกรุณารอแอดมินหลังบ้านกดอนุมัติ");
+                        loadEquipmentData(); 
+                    } else {
+                        alert("เกิดข้อผิดพลาด: " + res.message);
+                        loadEquipmentData();
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert("เครือข่ายขัดข้อง ไม่สามารถส่งใบคำขอได้");
+                    loadEquipmentData();
+                });
+            }
+        }
+
+        function filterItems() {
+            let searchValue = document.getElementById('searchInput').value.toUpperCase();
+            let activeFilterBtn = document.querySelector('.filter-btn.active-kool');
+            
+            let selectedType = "all";
+            if (activeFilterBtn) {
+                if (activeFilterBtn.innerText.includes("โน้ตบุ๊ก")) selectedType = "notebook";
+                else if (activeFilterBtn.innerText.includes("อุปกรณ์กราฟิก")) selectedType = "graphic";
+            }
+
+            document.querySelectorAll('#equipmentTable tbody tr').forEach(row => {
+                if(row.cells.length < 2) return;
+                
+                let id = row.cells[1].innerText.toUpperCase();
+                let name = row.cells[2].innerText.toUpperCase();
+                let dataType = row.getAttribute('data-type');
+
+                let matchesSearch = name.includes(searchValue) || id.includes(searchValue);
+                let matchesType = (selectedType === 'all' || dataType === selectedType);
+
+                if (matchesSearch && matchesType) {
+                    row.style.display = "";
+                } else {
+                    row.style.display = "none";
+                }
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('keyup', filterItems);
+
+        function filterType(type, button) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active-kool'));
+            button.classList.add('active-kool');
+            filterItems(); 
+        }
+
+        function handleLogout() {
+            if (confirm("คุณต้องการออกจากระบบใช่หรือไม่?")) {
+                localStorage.clear();
+                window.location.href = "index.html";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            checkUserAuth();
+            loadEquipmentData();
+        });
+    </script>
+</body>
+</html>

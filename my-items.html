@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>รายการของฉัน - DBT EQ-Borrow</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="custom.css">       
+</head>
+<body>
+    <main>
+        <section class="hero-section">
+            <div class="main-web-container">
+                <div class="row no-gutters">
+                    <div class="col-sm-12 col-md-4 sidebar-panel">
+                        <div class="system-title">DBT EQ-<span>Borrow</span></div>
+                        <p class="system-subtitle">ระบบบริหารจัดการการยืมวัสดุ อุปกรณ์ในสาขาวิชา</p>
+                        <nav class="nav-menu-box">
+                            <a href="index.html" class="nav-link-item"><i class="fas fa-home mr-3"></i>หน้าแรก</a>
+                            <a href="search.html" class="nav-link-item"><i class="fas fa-search mr-3"></i>ค้นหาและยืมอุปกรณ์</a>
+                            <a href="my-items.html" class="nav-link-item active"><i class="fas fa-history mr-3"></i>รายการของฉัน</a>
+                            <a href="contact.html" class="nav-link-item"><i class="fas fa-envelope mr-3"></i>แจ้งปัญหา/ติดต่อ</a>
+                        </nav>
+                        <div class="user-profile-zone mt-auto pt-4 border-top border-secondary" id="profileZone"></div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-8 content-panel">
+                        <div class="page-header-title">
+                            <i class="fas fa-history"></i> ประวัติและสถานะการถือครองของสิ่งของ
+                        </div>
+
+                        <div id="pendingTicketCard" class="card d-none mb-4" style="background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #eab308; border-radius: 20px;">
+                            <div class="card-body d-flex align-items-center p-4">
+                                <div style="font-size: 2rem; color: #eab308;" class="mr-3"><i class="fas fa-exclamation-circle"></i></div>
+                                <div>
+                                    <h5 class="text-warning font-weight-bold mb-1" style="font-size:1.1rem;">คุณมีรายการที่อยู่ระหว่างรออนุมัติยืม</h5>
+                                    <p class="text-white-50 small mb-0">กรุณาติดต่อเจ้าหน้าที่เพื่อแจ้งรหัสและยืนยันการรับสิ่งของในระบบหลังบ้าน</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="inventory-box">
+                            <div class="custom-table-responsive">
+                                <table class="table custom-table-style" id="myItemsTable">
+                                    <thead>
+                                        <tr>
+                                            <th class="item-thumb-cell">รูป</th>
+                                            <th>รหัสอุปกรณ์</th>
+                                            <th>ชื่อรายการสิ่งของ</th>
+                                            <th>สถานะการครอบครอง</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="myItemsTableBody">
+                                        <tr>
+                                            <td colspan="4" class="text-center py-4 text-white-50">กำลังเชื่อมโยงและค้นหาประวัติการยืมของคุณ...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz3sjZAj5t8WazlVdsJZZkdLZrj0KxXmmCaxpNIAKdgRNvhdl_u9iv3yI-2Bi-rC-j1Qg/exec";
+        let fetchInterval;
+
+        function checkUserAuth() {
+            let user = localStorage.getItem('currentUser');
+            let profileZone = document.getElementById('profileZone');
+            if (user) {
+                profileZone.innerHTML = `
+                    <div class="d-flex align-items-center w-100">
+                        <div class="avatar-circle mr-3"><i class="fas fa-user text-white"></i></div>
+                        <div>
+                            <div class="text-white font-weight-medium" style="font-size:0.95rem;">${user}</div>
+                            <div class="text-success" style="font-size:0.8rem;"><span class="dot-online"></span> กำลังใช้งาน</div>
+                        </div>
+                        <button onclick="handleLogout()" class="btn btn-sm btn-link text-danger ml-auto" style="text-decoration:none; font-size: 1.2rem;"><i class="fas fa-power-off"></i></button>
+                    </div>
+                `;
+            } else {
+                profileZone.innerHTML = `
+                    <div class="w-100 text-center">
+                        <p class="text-white-50 small mb-2">กรุณาเข้าสู่ระบบก่อนตรวจประวัติ</p>
+                        <a href="login.html" class="btn btn-primary btn-block py-2 font-weight-medium" style="border-radius:12px;"><i class="fas fa-sign-in-alt mr-2"></i>เข้าสู่ระบบใช้งาน</a>
+                    </div>
+                `;
+            }
+        }
+
+        function loadMyItemsData() {
+            let currentUser = localStorage.getItem('currentUser');
+            let tbody = document.getElementById('myItemsTableBody');
+
+            if (!currentUser) {
+                tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-white-50">❌ ไม่สามารถดึงประวัติได้ เนื่องจากคุณยังไม่ได้เข้าสู่ระบบ</td></tr>`;
+                document.getElementById('pendingTicketCard').classList.add('d-none');
+                return;
+            }
+
+            // [แก้ไขจุดที่ 1] แนบ action และ user ส่งไปที่ Apps Script ด้วย เพื่อให้ดึงข้อมูลเฉพาะบุคคลได้แม่นยำขึ้น
+            const requestUrl = `${WEB_APP_URL}?action=getMyItems&user=${encodeURIComponent(currentUser.trim())}`;
+
+            fetch(requestUrl)
+                .then(response => response.json())
+                .then(data => {
+                    tbody.innerHTML = '';
+                    
+                    let items = [];
+                    if (data && data.items && Array.isArray(data.items)) {
+                        items = data.items;
+                    } else if (Array.isArray(data)) {
+                        items = data;
+                    }
+
+                    let hasPending = false;
+                    let hasAnyData = false;
+
+                    items.forEach(item => {
+                        // [แก้ไขจุดที่ 2] หากหลังบ้านส่งข้อมูลดิบแบบไม่แยกคนมา หน้าบ้านจะกรองซ้ำให้อีกรอบ
+                        // ตรวจสอบคอลัมน์ผู้ยืม (item.borrower หรือ item.user หรือ item.username ขึ้นอยู่กับโครงสร้างฝั่ง Apps Script ของคุณ)
+                        let borrowerName = item.borrower || item.user || item.username || item.borrowerName || '';
+                        
+                        // ถ้าในข้อมูลของชิ้นนั้นมีชื่อคนยืม และชื่อดันไม่ตรงกับ currentUser ที่ล็อกอินอยู่ -> ให้ข้ามชิ้นนี้ไปเลย ไม่เอามาแสดง
+                        if (borrowerName && borrowerName.toString().trim() !== currentUser.trim()) {
+                            return;
+                        }
+
+                        let status = item.status ? item.status.toString().trim().toLowerCase() : '';
+                        if (status === '' || status === 'ว่าง' || status === 'ว่างคลัง') return;
+
+                        let badgeClass = '';
+                        let badgeText = '';
+
+                        if (status === 'pending' || status === 'รออนุมัติ') {
+                            hasPending = true;
+                            hasAnyData = true;
+                            badgeClass = 'pending';
+                            badgeText = '🟡 รออนุมัติยืม';
+                        } else if (status === 'approved' || status === 'ถูกยืม' || status === 'กำลังถูกยืม' || status === 'ถูกยืมไป' || status === 'ไม่ว่าง') {
+                            hasAnyData = true;
+                            badgeClass = 'borrowed';
+                            badgeText = '🔴 ถือครองอยู่ (ถูกยืม)';
+                        } else {
+                            return; 
+                        }
+
+                        let row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td class="item-thumb-cell">${getItemImageHtml(item)}</td>
+                            <td class="font-weight-bold text-primary">${item.id}</td>
+                            <td class="text-white font-weight-medium">${item.name}</td>
+                            <td><span class="status-badge ${badgeClass}">${badgeText}</span></td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+
+                    if (!hasAnyData) {
+                        tbody.innerHTML = `<tr><td colspan="4" class="text-center py-4 text-white-50">👍 ปัจจุบันคุณไม่มีอุปกรณ์ค้างส่งหรือคำขอที่รออนุมัติในระบบ</td></tr>`;
+                    }
+
+                    let pendingCard = document.getElementById('pendingTicketCard');
+                    if (pendingCard) {
+                        if (hasPending) {
+                            pendingCard.classList.remove('d-none');
+                        } else {
+                            pendingCard.classList.add('d-none');
+                        }
+                    }
+                })
+                .catch(err => {
+                    console.error("Error pulling data:", err);
+                    tbody.innerHTML = `<tr><td colspan="4" class="text-center text-danger">เกิดข้อผิดพลาดในการเชื่อมต่อ</td></tr>`;
+                });
+        }
+
+        function handleLogout() {
+            if (confirm("คุณต้องการออกจากระบบใช่หรือไม่?")) {
+                localStorage.clear();
+                window.location.href = "index.html";
+            }
+        }
+
+        // รองรับชื่อคีย์รูปภาพได้หลายแบบ เผื่อฝั่ง Apps Script ตั้งชื่อฟิลด์ต่างกัน
+        function getItemImageHtml(item) {
+            let imgUrl = item.image_url || item.imageUrl || item.image || item.img || '';
+            if (imgUrl) {
+                return `<img src="${imgUrl}" class="item-thumb" alt="${item.name || 'อุปกรณ์'}" onerror="this.outerHTML='<div class=\\'item-thumb-placeholder\\'><i class=\\'fas fa-image\\'></i></div>'">`;
+            }
+            return `<div class="item-thumb-placeholder"><i class="fas fa-image"></i></div>`;
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            checkUserAuth();
+            loadMyItemsData(); 
+            fetchInterval = setInterval(loadMyItemsData, 5000); 
+        });
+
+        window.addEventListener("beforeunload", function() {
+            clearInterval(fetchInterval);
+        });
+    </script>
+</body>
+</html>

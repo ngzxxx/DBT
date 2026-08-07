@@ -1,0 +1,695 @@
+/* ========================================================
+   EQ-BORROW CORE STYLE SHEET (RE-DESIGNED & FIXED)
+   ======================================================== */
+
+body, html {
+    background: radial-gradient(circle at top right, #000000, #31145a) !important; 
+    margin: 0;
+    padding: 0;
+    font-family: 'Sarabun', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.hero-section {
+    background: transparent !important; 
+    position: relative !important;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+/* โครงสร้าง Container หลัก (คุมธีมทุกหน้าให้เหมือนกัน) */
+.main-web-container {
+    background: rgba(15, 23, 42, 0.55) !important;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* แผง Sidebar ด้านข้าง */
+.sidebar-panel {
+    background: rgba(15, 23, 42, 0.6);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px 30px;
+}
+
+.system-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.system-title span {
+    color: #a855f7;
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+}
+
+.system-subtitle {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 35px;
+}
+
+/* เมนูลิงก์นำทาง */
+.nav-menu-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    color: #94a3b8 !important;
+    border-radius: 14px;
+    text-decoration: none !important;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.nav-link-item i {
+    font-size: 1.1rem;
+    width: 28px;
+}
+
+.nav-link-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff !important;
+    padding-left: 25px;
+}
+
+.nav-link-item.active {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(99, 102, 241, 0.2) 100%);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    color: #c084fc !important;
+}
+
+/* แผง Content Panel ฝั่งขวา */
+.content-panel {
+    padding: 40px;
+    background: rgba(30, 41, 59, 0.2);
+}
+
+.page-header-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-header-title i {
+    color: #a855f7;
+}
+
+/* ========================================================
+   หน้า 1: DASHBOARD STAT CARDS & WELCOME BANNER
+   ======================================================== */
+.welcome-banner {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(99, 102, 241, 0.15) 100%);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.stat-box-card {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 18px;
+    padding: 22px 20px;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.stat-box-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(168, 85, 247, 0.4) !important;
+    box-shadow: 0 15px 35px rgba(168, 85, 247, 0.15);
+}
+
+.stat-number {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+}
+
+/* ========================================================
+   หน้า 2: SEARCH & RE-DESIGNED BORROW BUTTON (FIXED INVISIBLE)
+   ======================================================== */
+.search-input-group {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.search-input-group input {
+    background: transparent !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    padding: 12px;
+}
+
+.search-input-group i {
+    color: #64748b;
+    font-size: 1.1rem;
+}
+
+.filter-btn-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.filter-btn:hover, .filter-btn.active-kool {
+    background: #a855f7;
+    color: #fff;
+    border-color: #a855f7;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+}
+
+
+.btn-borrow-custom {
+    background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 8px 18px !important;
+    border-radius: 20px !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4) !important;
+    transition: all 0.2s ease-in-out !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    text-decoration: none !important;
+}
+
+.btn-borrow-custom:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.6) !important;
+    opacity: 1 !important;
+    color: #fff !important;
+}
+
+/* ========================================================
+   หน้า 3 & TABLES STRUCTURE (UNIFIED LOOK)
+   ======================================================== */
+.custom-table-responsive {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.custom-table-style {
+    background: rgba(15, 23, 42, 0.3) !important;
+    margin-bottom: 0 !important;
+}
+
+.custom-table-style thead th {
+    background: rgba(15, 23, 42, 0.8) !important;
+    color: #94a3b8 !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    padding: 16px 20px;
+    border: none !important;
+}
+
+.custom-table-style tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    transition: background 0.2s;
+}
+
+.custom-table-style tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.custom-table-style tbody td {
+    padding: 18px 20px;
+    color: #e2e8f0 !important;
+    vertical-align: middle !important;
+    border: none !important;
+    font-size: 0.9rem;
+}
+
+/* รูปภาพย่อของอุปกรณ์ในตาราง */
+.item-thumb-cell {
+    width: 70px;
+}
+
+.item-thumb {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    display: block;
+}
+
+.item-thumb-placeholder {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 1.2rem;
+}
+
+/* รูปภาพตัวอย่างในโมดัลเพิ่ม/แก้ไขอุปกรณ์ */
+.image-preview-box {
+    width: 100%;
+    height: 140px;
+    border-radius: 12px;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.image-preview-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-preview-box .placeholder-text {
+    color: #64748b;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 10px;
+}
+
+/* สถานะ Badges ครอบจักรวาล */
+.status-badge {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.status-badge.available {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status-badge.borrowed {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.status-badge.pending {
+    background: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+/* ฟอร์ม Contact Input */
+.custom-form-control {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    color: #fff !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+}
+
+.custom-form-control:focus {
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.2) !important;
+}
+
+/* ปุ่ม Logout */
+.nav-logout-item {
+    margin-top: 20px;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #f87171 !important;
+}
+
+.nav-logout-item:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444 !important;
+}
+/* ========================================================
+   ADD: USER PROFILE ZONE IN SIDEBAR (FIX INVISIBLE BUG)
+   ======================================================== */
+.user-profile-zone {
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.dot-online {
+    height: 8px;
+    width: 8px;
+    background-color: #4ade80;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+    box-shadow: 0 0 8px #4ade80;
+}
+
+/* ========================================================
+   LOGIN PAGE STYLES (FIX INVISIBLE BUTTON BUG)
+   ======================================================== */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px;
+}
+
+.login-card-box {
+    background: rgba(15, 23, 42, 0.65) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.login-input {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    height: auto !important;
+    transition: all 0.3s ease;
+}
+
+.login-input:focus {
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.4) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ชุบชีวิตปุ่มล็อกอินที่เคยล่องหนให้กลับมาสวยคม */
+.btn-kool-submit {
+    background: linear-gradient(135deg, #6366f1, #a855f7) !important;
+    border: none !important;
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 14px 20px !important;
+    border-radius: 12px !important;
+    font-size: 1rem;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+    display: block;
+    width: 100%;
+}
+
+.btn-kool-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+    filter: brightness(1.1);
+}
+
+.btn-kool-submit:active {
+    transform: translateY(0);
+}
+
+.btn-back-home {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 999;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #ffffff !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+}
+
+.btn-back-home:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ========================================================
+   [ADMIN CUSTOM ALERT] SWEET-THEME PURPLE BOX CONTROL
+   ======================================================== */
+.kool-alert-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.kool-alert-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.kool-alert-box {
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    transform: scale(0.8);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.kool-alert-overlay.show .kool-alert-box {
+    transform: scale(1);
+}
+
+.kool-alert-icon {
+    font-size: 3.2rem;
+    margin-bottom: 18px;
+    display: block;
+}
+
+.kool-alert-icon.success { color: #4ade80; }
+.kool-alert-icon.error { color: #f87171; }
+.kool-alert-icon.confirm { color: #a855f7; }
+
+.kool-alert-title {
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.kool-alert-text {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.kool-alert-btn-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* ปุ่มกดสไตล์เว็บแอปโมเดิร์นคุมโทน */
+.btn-kool-alert-primary {
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    color: white !important;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(168, 85, 247, 0.25);
+}
+
+.btn-kool-alert-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(168, 85, 247, 0.4);
+}
+
+.btn-kool-alert-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 10px 24px;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-kool-alert-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff !important;
+}
+
+/* ========================================================
+   ADDITIONAL PREMIUM STYLING FOR EQ-BORROW
+   ======================================================== */
+
+/* 1. ปรับแต่ง Scrollbar ทั้งหน้าเว็บให้คุมโทน */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #090d16;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #a855f7, #6366f1);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #c084fc, #818cf8);
+}
+
+/* 2. อัปเกรดความนุ่มนวลเวลา Hover ทุก Elements */
+.nav-link-item, .btn, .filter-btn, .login-card-box, .main-web-container, .admin-card-stats {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+/* 3. ตกแต่ง Sidebar Menu ให้มีมิติมากขึ้น */
+.nav-link-item {
+    position: relative;
+    overflow: hidden;
+}
+.nav-link-item:hover {
+    background: rgba(168, 85, 247, 0.15) !important;
+    color: #ffffff !important;
+    padding-left: 25px; /* ดันข้อความไปขวาเล็กน้อยเวลาเมาส์ชี้ */
+}
+.nav-link-item.active {
+    background: linear-gradient(90deg, rgba(99, 102, 241, 0.25), rgba(168, 85, 247, 0.25)) !important;
+    border-left: 4px solid #a855f7 !important;
+    box-shadow: inset 10px 0 20px rgba(168, 85, 247, 0.05);
+}
+.nav-link-item i {
+    transition: transform 0.3s ease;
+}
+.nav-link-item:hover i {
+    transform: scale(1.2) rotate(-5deg); /* ไอคอนขยับดุ๊กดิ๊กเวลาชี้ */
+    color: #a855f7 !important;
+}
+
+/* 4. เพิ่มแสงเรืองให้กับกล่องและปุ่มหลัก (Glow Effect) */
+.main-web-container, .login-container {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(168, 85, 247, 0.1) !important;
+}
+
+.btn-kool-submit, .btn-kool-alert-primary {
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+.btn-kool-submit:hover, .btn-kool-alert-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(168, 85, 247, 0.5);
+}
+
+/* 5. ปรับแต่ง Input ฟอร์ม (หน้า Login และหน้า Contact) ให้ดูไฮเทค */
+.form-kool-input:focus {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border-color: #a855f7 !important;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.25) !important;
+    color: #ffffff !important;
+}
+
+/* 6. แต่งตาราง (Table) ในหน้าค้นหาและรายการของฉัน */
+.table {
+    color: #e2e8f0 !important;
+}
+#equipmentTable tbody tr, .table tbody tr {
+    transition: background-color 0.2s ease;
+}
+#equipmentTable tbody tr:hover, .table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.04) !important; /* ไฮไลต์แถวเมื่อเมาส์ชี้ */
+}
+
+/* 7. ปรับสไตล์ Badge และข้อความสถานะให้ชัดเจน */
+.badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 500;
+}
